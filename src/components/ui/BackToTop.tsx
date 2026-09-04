@@ -1,0 +1,38 @@
+import React, { useState } from 'react'
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion'
+import { ArrowUp } from 'lucide-react'
+import { useLanguage } from '../../hooks/useLanguage'
+import { easeDecel } from '../../lib/motion'
+
+export const BackToTop: React.FC = () => {
+  const { t } = useLanguage()
+  const reduce = useReducedMotion() ?? false
+  const { scrollYProgress } = useScroll()
+  const [visible, setVisible] = useState(false)
+
+  useMotionValueEvent(scrollYProgress, 'change', (value) => {
+    setVisible(value > 0.5)
+  })
+
+  const label = t.ui.backToTop
+
+  return (
+    <AnimatePresence>
+      {visible ? (
+        <motion.button
+          type="button"
+          aria-label={label}
+          onClick={() => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })}
+          className="fixed bottom-[4.5rem] right-6 sm:bottom-[5.25rem] sm:right-8 z-[100] inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center border border-[var(--border)] bg-[var(--surface-card)] text-[var(--fg)] hover:border-[#C8FF00] hover:text-[#C8FF00] transition-colors duration-200 cursor-pointer shadow-md"
+          initial={reduce ? { opacity: 0 } : { opacity: 0, rotate: -90, y: 12 }}
+          animate={reduce ? { opacity: 1 } : { opacity: 1, rotate: 0, y: 0 }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, rotate: 45, y: 8 }}
+          transition={{ duration: 0.4, ease: easeDecel }}
+          whileTap={reduce ? undefined : { scale: 0.95 }}
+        >
+          <ArrowUp size={16} />
+        </motion.button>
+      ) : null}
+    </AnimatePresence>
+  )
+}

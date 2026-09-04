@@ -1,0 +1,70 @@
+{
+  "nav": {
+    "about": "عني",
+    "skills": "المهارات",
+    "projects": "المشاريع",
+    "experience": "الخبرات",
+    "contact": "تواصل معي"
+  },
+  "hero": {
+    "title": "مطور واجهات أمامية",
+    "name": "زياد المزين",
+    "location": "القاهرة، مصر",
+    "tagline": "بناء تجارب رقمية بالتقنيات الحديثة للواجهات الأمامية. تركيز عالٍ على الأداء مع React و TypeScript.",
+    "ctaProjects": "استكشف الأعمال المختارة",
+    "ctaContact": "دعنا نتحدث",
+    "available": "متاح لفرص عمل Junior React Developer",
+    "availableShort": "متاح للعمل فوراً"
+  },
+  "about": {
+    "sectionLabel": "01 // عني",
+    "heading": "بنيت من أجل اللحظة الفاصلة بين الفكرة والواجهة.",
+    "manifesto": "زياد المزين مطور واجهات أمامية يركز على تحويل الأفكار البرمجية إلى تجارب تفاعلية وسريعة الاستجابة باستخدام أحدث تقنيات HTML، CSS، JavaScript، React، و TypeScript.",
+    "downloadCv": "تحميل السيرة الذاتية"
+  },
+  "stats": {
+    "sectionLabel": "02 // الإحصائيات",
+    "hours": "ساعات البرمجة",
+    "hoursValue": "+1,200",
+    "projects": "مشاريع مكتملة",
+    "projectsValue": "+10",
+    "technologies": "تقنيات أساسية",
+    "technologiesValue": "+10"
+  },
+  "skills": {
+    "sectionLabel": "02 // المهارات",
+    "heading": "التقنيات والأدوات",
+    "description": "مجموعة أدوات هندسية تركز على السرعة القصوى، سهولة الصيانة وهيكلية الكود التفاعلي."
+  },
+  "projects": {
+    "sectionLabel": "03 // المشاريع المختارة",
+    "heading": "مشاريع مختارة",
+    "viewProject": "معاينة حية",
+    "viewCode": "الكود المصدري"
+  },
+  "experience": {
+    "sectionLabel": "04 // الخبرات",
+    "heading": "الخبرات والمحطات"
+  },
+  "contact": {
+    "sectionLabel": "05 // تواصل معي",
+    "heading": "دعنا نتحدث.",
+    "description": "متاح لفرص عمل كـ Junior React Developer والمشاريع الرقمية الطموحة.",
+    "email": "البريد الإلكتروني",
+    "location": "الموقع",
+    "socials": "روابط التواصل",
+    "sendMessage": "إرسال الرسالة"
+  },
+  "signature": {
+    "closing": "تم التصميم والتطوير بواسطة",
+    "name": "زياد المزين",
+    "year": "2026",
+    "location": "القاهرة، مصر"
+  },
+  "ui": {
+    "toggleTheme": "تبديل المظهر",
+    "switchLang": "تغيير اللغة",
+    "present": "الحالي",
+    "backToTop": "العودة للأعلى"
+  }
+}

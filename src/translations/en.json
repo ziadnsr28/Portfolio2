@@ -1,0 +1,70 @@
+{
+  "nav": {
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "experience": "Experience",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "FRONT-END DEVELOPER",
+    "name": "ZIAD ELMEZAYEN",
+    "location": "CAIRO, EGYPT",
+    "tagline": "I build responsive web experiences with deliberate interaction, clean systems, and a sharp eye for the details that make interfaces feel alive.",
+    "ctaProjects": "Explore Selected Work",
+    "ctaContact": "Let's Talk",
+    "available": "Available for Junior React Developer roles",
+    "availableShort": "Available For Work"
+  },
+  "about": {
+    "sectionLabel": "01 // ABOUT",
+    "heading": "Built for the moment between idea and interface.",
+    "manifesto": "Ziad Elmezayen is a front-end developer focused on turning web ideas into responsive, usable experiences using modern HTML, CSS, JavaScript, React, and TypeScript.",
+    "downloadCv": "Download CV"
+  },
+  "stats": {
+    "sectionLabel": "02 // METRICS",
+    "hours": "Hours of Code",
+    "hoursValue": "1,200+",
+    "projects": "Completed Projects",
+    "projectsValue": "10+",
+    "technologies": "Core Technologies",
+    "technologiesValue": "10+"
+  },
+  "skills": {
+    "sectionLabel": "02 // SKILLS",
+    "heading": "Technologies & Tooling",
+    "description": "Curated toolkit focused on high speed, maintainability, and clean reactive architecture."
+  },
+  "projects": {
+    "sectionLabel": "03 // SELECTED PROJECTS",
+    "heading": "Selected Projects",
+    "viewProject": "Live Demo",
+    "viewCode": "Source Code"
+  },
+  "experience": {
+    "sectionLabel": "04 // EXPERIENCE",
+    "heading": "Experience & Milestones"
+  },
+  "contact": {
+    "sectionLabel": "05 // CONTACT",
+    "heading": "Let's Talk.",
+    "description": "Open for Junior React Developer roles, full-time positions, and ambitious web projects.",
+    "email": "Email",
+    "location": "Location",
+    "socials": "Social Links",
+    "sendMessage": "Send Message"
+  },
+  "signature": {
+    "closing": "Designed & Built by",
+    "name": "Ziad Elmezayen",
+    "year": "2026",
+    "location": "Cairo, Egypt"
+  },
+  "ui": {
+    "toggleTheme": "Toggle Theme",
+    "switchLang": "Switch Language",
+    "present": "Present",
+    "backToTop": "Back to top"
+  }
+}
