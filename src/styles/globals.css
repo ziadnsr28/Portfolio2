@@ -52,8 +52,12 @@
 }
 
 /* Sharp brutalist corners */
-*, *::before, *::after {
+*:not(.whatsapp-circle), *::before, *::after {
   border-radius: 0 !important;
+}
+
+.whatsapp-circle {
+  border-radius: 50% !important;
 }
 
 html {
