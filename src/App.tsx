@@ -11,10 +11,12 @@ import { Contact } from './components/sections/Contact'
 import { Footer } from './components/layout/Footer'
 import { BackToTop } from './components/ui/BackToTop'
 import { WhatsAppButton } from './components/ui/WhatsAppButton'
+import { AnimatedIntro } from './components/intro/AnimatedIntro'
 
 export const App: React.FC = () => {
   return (
     <Frame>
+      <AnimatedIntro />
       <Navbar />
       <main>
         <Hero />

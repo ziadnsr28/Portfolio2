@@ -5,17 +5,41 @@ import { useAvatar } from '../../hooks/useAvatar';
 // 2 scene moods have different framing and crossfade over 250ms
 const SCENE_MOODS: Mood[] = ['wave', 'laptop'];
 
-export const Avatar: React.FC<AvatarProps> = ({
+export interface ExtendedAvatarProps extends AvatarProps {
+  moodOverride?: Mood;
+}
+
+export const Avatar: React.FC<ExtendedAvatarProps> = ({
   className = '',
   size = '100%',
   onMoodChange,
+  moodOverride,
   ...behaviors
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { currentMood, currentSource, currentPriority, parallax, isReducedMotion, handlers } =
-    useAvatar(containerRef, behaviors);
+  const {
+    currentMood: engineMood,
+    currentSource,
+    currentPriority,
+    setMood,
+    clearMoodSource,
+    parallax,
+    isReducedMotion,
+    handlers,
+  } = useAvatar(containerRef, behaviors);
 
   const [failedMoods, setFailedMoods] = useState<{ [key in Mood]?: boolean }>({});
+
+  // Sync moodOverride if passed from outside
+  useEffect(() => {
+    if (moodOverride) {
+      setMood(moodOverride, { priority: 999, source: 'prop-override' });
+    } else {
+      clearMoodSource('prop-override');
+    }
+  }, [moodOverride, setMood, clearMoodSource]);
+
+  const currentMood = moodOverride || engineMood;
 
   // Notify parent if callback provided
   useEffect(() => {
@@ -48,7 +72,7 @@ export const Avatar: React.FC<AvatarProps> = ({
 
   const containerStyle: React.CSSProperties = {
     width: typeof size === 'number' ? `${size}px` : size,
-    // 921 x 1152 aspect ratio is 4:5 (or 921/1152 = 0.799479)
+    // 921 x 1152 aspect ratio is 4:5
     aspectRatio: '921 / 1152',
     transform:
       !behaviors.enableParallax || isReducedMotion
