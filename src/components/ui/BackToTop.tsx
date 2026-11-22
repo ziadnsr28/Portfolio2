@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion'
-import { ArrowUp } from 'lucide-react'
 import { useLanguage } from '../../hooks/useLanguage'
 import { easeDecel } from '../../lib/motion'
 
@@ -30,7 +29,20 @@ export const BackToTop: React.FC = () => {
           transition={{ duration: 0.4, ease: easeDecel }}
           whileTap={reduce ? undefined : { scale: 0.95 }}
         >
-          <ArrowUp size={16} />
+          <svg
+            viewBox="0 0 24 24"
+            width="17"
+            height="17"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 19V5" />
+            <path d="M6 11l6-6 6 6" />
+          </svg>
         </motion.button>
       ) : null}
     </AnimatePresence>
