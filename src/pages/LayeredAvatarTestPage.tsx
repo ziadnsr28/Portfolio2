@@ -1,9 +1,9 @@
 /**
  * LayeredAvatarTestPage.tsx
  *
- * DEV-ONLY isolated test page for the LayeredAvatar component.
- * Side-by-side comparison: original idle.webp vs assembled layered avatar.
- * Controls for toggling individual animations.
+ * DEV-ONLY isolated test page for Avatar Engine 2.0 (Step 02 Refinement).
+ * Side-by-side comparison with original idle.webp.
+ * Live 8-directional pointer tracking feedback and full animation toggles.
  */
 
 import React, { useState } from 'react';
@@ -17,155 +17,249 @@ const LayeredAvatarTestPage: React.FC = () => {
   const [showOriginal, setShowOriginal] = useState(true);
   const [avatarSize, setAvatarSize] = useState(400);
 
+  // Live interaction tracking monitor
+  const [trackingState, setTrackingState] = useState<{
+    x: number;
+    y: number;
+    active: boolean;
+    direction: string;
+  }>({
+    x: 0,
+    y: 0,
+    active: false,
+    direction: 'center (neutral)',
+  });
+
   return (
     <div
       style={{
         minHeight: '100vh',
-        background: '#0a0e17',
-        color: '#e8eef9',
-        fontFamily: 'system-ui, -apple-system, sans-serif',
+        background: '#04060C',
+        color: '#E8EEF9',
+        fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
         padding: '24px',
       }}
     >
-      <h1
-        style={{
-          fontSize: '24px',
-          fontWeight: 700,
-          marginBottom: '8px',
-          color: '#2E7CFF',
-        }}
-      >
-        🎭 LayeredAvatar Test Bench
-      </h1>
-      <p style={{ color: '#8592a8', marginBottom: '24px', fontSize: '14px' }}>
-        Avatar Engine 2.0 — Step 02: Layered Character Rig
-      </p>
+      {/* Header */}
+      <div style={{ marginBottom: '24px' }}>
+        <h1
+          style={{
+            fontSize: '24px',
+            fontWeight: 700,
+            color: '#2E7CFF',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+          }}
+        >
+          🎭 Avatar Engine 2.0 — Rigging & Tracking Test Bench
+        </h1>
+        <p style={{ color: '#8592A8', fontSize: '14px', marginTop: '4px' }}>
+          Step 02 Refinement: Visual Integrity (Zero Seams) & Natural 8-Directional Tracking
+        </p>
+      </div>
 
-      <div style={{ display: 'flex', gap: '32px', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: '32px', flexWrap: 'wrap', alignItems: 'flex-start' }}>
         {/* Controls Panel */}
         <div
           style={{
-            background: '#0d1424',
-            border: '1px solid #1e2a40',
+            background: '#0B1220',
+            border: '1px solid #1A263D',
             borderRadius: '12px',
             padding: '20px',
-            minWidth: '260px',
-            maxWidth: '320px',
+            width: '320px',
+            flexShrink: 0,
           }}
         >
           <h2
             style={{
-              fontSize: '16px',
+              fontSize: '15px',
               fontWeight: 600,
               marginBottom: '16px',
               color: '#7FB0FF',
+              textTransform: 'uppercase',
+              letterSpacing: '0.05em',
             }}
           >
             Animation Controls
           </h2>
 
           <ToggleControl
-            label="Breathing (GSAP yoyo)"
+            label="Breathing (Sinusoidal Y-Scale)"
             checked={enableBreathing}
             onChange={setEnableBreathing}
           />
           <ToggleControl
-            label="Head & Gaze Parallax"
+            label="Head & Gaze Tracking (quickTo)"
             checked={enableHeadMovement}
             onChange={setEnableHeadMovement}
           />
           <ToggleControl
-            label="Blinking (Random 2.5-5s)"
+            label="Blinking (Random + Double)"
             checked={enableBlinking}
             onChange={setEnableBlinking}
           />
           <ToggleControl
-            label="Show Original"
+            label="Compare Against idle.webp"
             checked={showOriginal}
             onChange={setShowOriginal}
           />
 
-          <div style={{ marginTop: '16px', marginBottom: '12px' }}>
+          {/* Mouth Morph Selector */}
+          <div style={{ marginTop: '16px', marginBottom: '16px' }}>
             <label
               style={{
                 fontSize: '13px',
-                color: '#8592a8',
+                color: '#8592A8',
                 display: 'block',
                 marginBottom: '6px',
               }}
             >
-              Mouth Morph
+              Mouth Morph Expression
             </label>
             <select
               value={mouthMorph}
-              onChange={(e) =>
-                setMouthMorph(e.target.value as 'neutral' | 'happy')
-              }
+              onChange={(e) => setMouthMorph(e.target.value as 'neutral' | 'happy')}
               style={{
-                background: '#1a2235',
-                color: '#e8eef9',
-                border: '1px solid #2a3a55',
+                background: '#131C2E',
+                color: '#E8EEF9',
+                border: '1px solid #233452',
                 borderRadius: '6px',
-                padding: '6px 10px',
+                padding: '8px 12px',
                 fontSize: '13px',
                 width: '100%',
+                outline: 'none',
+                cursor: 'pointer',
               }}
             >
-              <option value="neutral">Neutral</option>
-              <option value="happy">Happy 😊</option>
+              <option value="neutral">Neutral (idle mouth)</option>
+              <option value="happy">Happy 😊 (smile morph)</option>
             </select>
           </div>
 
-          <div style={{ marginTop: '16px' }}>
-            <label
-              style={{
-                fontSize: '13px',
-                color: '#8592a8',
-                display: 'block',
-                marginBottom: '6px',
-              }}
-            >
-              Size: {avatarSize}px
-            </label>
+          {/* Size Slider */}
+          <div style={{ marginTop: '16px', marginBottom: '20px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
+              <span style={{ fontSize: '13px', color: '#8592A8' }}>Avatar Size</span>
+              <span style={{ fontSize: '13px', color: '#7FB0FF', fontFamily: 'monospace' }}>
+                {avatarSize}px
+              </span>
+            </div>
             <input
               type="range"
-              min={150}
-              max={600}
+              min={200}
+              max={560}
+              step={10}
               value={avatarSize}
               onChange={(e) => setAvatarSize(Number(e.target.value))}
               style={{ width: '100%', accentColor: '#2E7CFF' }}
             />
           </div>
-        </div>
 
-        {/* Avatar Comparison */}
-        <div
-          style={{
-            display: 'flex',
-            gap: '32px',
-            flexWrap: 'wrap',
-            alignItems: 'flex-end',
-          }}
-        >
-          {/* Layered Avatar */}
-          <div style={{ textAlign: 'center' }}>
-            <h3
+          {/* Live Pointer Tracking Monitor */}
+          <div
+            style={{
+              background: '#070C16',
+              border: '1px solid #152033',
+              borderRadius: '8px',
+              padding: '12px',
+              marginTop: '16px',
+            }}
+          >
+            <div
               style={{
-                fontSize: '14px',
-                color: '#2E7CFF',
-                marginBottom: '12px',
+                fontSize: '11px',
+                color: '#8592A8',
+                textTransform: 'uppercase',
+                letterSpacing: '0.05em',
+                marginBottom: '8px',
                 fontWeight: 600,
               }}
             >
-              🧩 Layered Avatar (Engine 2.0)
-            </h3>
+              Live Tracking Direction
+            </div>
             <div
               style={{
-                background: '#060a14',
-                border: '2px solid #1e2a40',
-                borderRadius: '12px',
-                padding: '12px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                marginBottom: '8px',
+              }}
+            >
+              <div
+                style={{
+                  width: '8px',
+                  height: '8px',
+                  borderRadius: '50%',
+                  background: trackingState.active ? '#10B981' : '#6B7280',
+                  boxShadow: trackingState.active ? '0 0 8px #10B981' : 'none',
+                }}
+              />
+              <span
+                style={{
+                  fontSize: '14px',
+                  fontWeight: 600,
+                  color: trackingState.active ? '#7FB0FF' : '#8592A8',
+                  textTransform: 'capitalize',
+                }}
+              >
+                {trackingState.direction}
+              </span>
+            </div>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: '1fr 1fr',
+                gap: '6px',
+                fontSize: '11px',
+                fontFamily: 'monospace',
+                color: '#8592A8',
+              }}
+            >
+              <div>Norm X: {(trackingState.x * 100).toFixed(0)}%</div>
+              <div>Norm Y: {(trackingState.y * 100).toFixed(0)}%</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Viewport & Character Comparison */}
+        <div style={{ display: 'flex', gap: '32px', flexWrap: 'wrap', alignItems: 'flex-start' }}>
+          {/* Layered Avatar */}
+          <div style={{ textAlign: 'center' }}>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                marginBottom: '10px',
+              }}
+            >
+              <span style={{ fontSize: '14px', fontWeight: 600, color: '#2E7CFF' }}>
+                🧩 LayeredAvatar (Clean Rig)
+              </span>
+              <span
+                style={{
+                  fontSize: '10px',
+                  background: '#1E2A40',
+                  color: '#7FB0FF',
+                  padding: '2px 6px',
+                  borderRadius: '4px',
+                  fontWeight: 600,
+                }}
+              >
+                Zero Seams
+              </span>
+            </div>
+            <div
+              style={{
+                background: '#0B1220',
+                border: '2px solid #1E2A40',
+                borderRadius: '16px',
+                padding: '16px',
                 display: 'inline-block',
+                boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
               }}
             >
               <LayeredAvatar
@@ -174,6 +268,7 @@ const LayeredAvatarTestPage: React.FC = () => {
                 enableHeadMovement={enableHeadMovement}
                 enableBlinking={enableBlinking}
                 mouthMorph={mouthMorph}
+                onTrackingChange={setTrackingState}
               />
             </div>
           </div>
@@ -181,32 +276,50 @@ const LayeredAvatarTestPage: React.FC = () => {
           {/* Original Avatar */}
           {showOriginal && (
             <div style={{ textAlign: 'center' }}>
-              <h3
-                style={{
-                  fontSize: '14px',
-                  color: '#8592a8',
-                  marginBottom: '12px',
-                  fontWeight: 600,
-                }}
-              >
-                📷 Original (idle.webp)
-              </h3>
               <div
                 style={{
-                  background: '#060a14',
-                  border: '2px solid #1e2a40',
-                  borderRadius: '12px',
-                  padding: '12px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  marginBottom: '10px',
+                }}
+              >
+                <span style={{ fontSize: '14px', fontWeight: 600, color: '#8592A8' }}>
+                  📷 Reference Asset (idle.webp)
+                </span>
+                <span
+                  style={{
+                    fontSize: '10px',
+                    background: '#141E30',
+                    color: '#8592A8',
+                    padding: '2px 6px',
+                    borderRadius: '4px',
+                    fontWeight: 600,
+                  }}
+                >
+                  Static
+                </span>
+              </div>
+              <div
+                style={{
+                  background: '#0B1220',
+                  border: '2px solid #1E2A40',
+                  borderRadius: '16px',
+                  padding: '16px',
                   display: 'inline-block',
+                  boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
                 }}
               >
                 <img
                   src="/avatar/idle.webp"
-                  alt="Original idle avatar"
+                  alt="Original reference character"
                   style={{
                     width: `${avatarSize}px`,
                     aspectRatio: '921 / 1152',
                     objectFit: 'contain',
+                    objectPosition: 'bottom center',
+                    display: 'block',
                   }}
                 />
               </div>
@@ -215,26 +328,28 @@ const LayeredAvatarTestPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Layer Info */}
+      {/* Layer Architecture Table */}
       <div
         style={{
-          marginTop: '32px',
-          background: '#0d1424',
-          border: '1px solid #1e2a40',
+          marginTop: '36px',
+          background: '#0B1220',
+          border: '1px solid #1A263D',
           borderRadius: '12px',
           padding: '20px',
-          maxWidth: '800px',
+          maxWidth: '860px',
         }}
       >
         <h2
           style={{
-            fontSize: '16px',
+            fontSize: '15px',
             fontWeight: 600,
             marginBottom: '12px',
             color: '#7FB0FF',
+            textTransform: 'uppercase',
+            letterSpacing: '0.05em',
           }}
         >
-          Layer Stack
+          Character Rig Layer Architecture (Seam-Free)
         </h2>
         <table
           style={{
@@ -244,38 +359,54 @@ const LayeredAvatarTestPage: React.FC = () => {
           }}
         >
           <thead>
-            <tr style={{ color: '#8592a8', textAlign: 'left' }}>
-              <th style={{ padding: '6px 12px', borderBottom: '1px solid #1e2a40' }}>Z</th>
-              <th style={{ padding: '6px 12px', borderBottom: '1px solid #1e2a40' }}>Layer</th>
-              <th style={{ padding: '6px 12px', borderBottom: '1px solid #1e2a40' }}>File</th>
-              <th style={{ padding: '6px 12px', borderBottom: '1px solid #1e2a40' }}>Animation</th>
+            <tr style={{ color: '#8592A8', textAlign: 'left', borderBottom: '1px solid #1A263D' }}>
+              <th style={{ padding: '8px 12px' }}>Z-Index</th>
+              <th style={{ padding: '8px 12px' }}>Layer Name</th>
+              <th style={{ padding: '8px 12px' }}>Asset Path</th>
+              <th style={{ padding: '8px 12px' }}>Active Mechanics</th>
             </tr>
           </thead>
           <tbody>
             {[
-              { z: 10, name: 'Torso & Shoulders', file: 'torso.webp', anim: 'Breathing (sinusoidal Y-scale 3.2s)' },
-              { z: 20, name: 'Head Base & Features', file: 'head-base.webp', anim: 'Head & Gaze Parallax (cursor follow)' },
-              { z: 30, name: 'Eyelids', file: 'eyelids.webp', anim: 'Blink overlay (random 2.5-5s, 140ms)' },
-              { z: 35, name: 'Mouth Happy', file: 'mouth-happy.webp', anim: 'Smile morph overlay (opacity 200ms)' },
+              {
+                z: 10,
+                name: 'Torso & Body',
+                file: 'torso.webp',
+                desc: 'Full body, full shoulders & arms, plus dark collar underlay (Breathing Y-scale + drag)',
+              },
+              {
+                z: 20,
+                name: 'Head Base Group',
+                file: 'head-base.webp',
+                desc: 'Hair, forehead, eyes, ears, jaw & beard. Pivots at (460px, 520px). Zero torso slicing.',
+              },
+              {
+                z: 30,
+                name: 'Eyelids Overlay',
+                file: 'eyelids.webp',
+                desc: 'Natural blinks (140ms duration, random 2.5-5.2s interval with double-blink reflex)',
+              },
+              {
+                z: 35,
+                name: 'Mouth Morph',
+                file: 'mouth-happy.webp',
+                desc: 'Smooth 200ms opacity crossfade between neutral mouth and happy smile',
+              },
             ].map((layer) => (
-              <tr key={layer.z}>
-                <td style={{ padding: '6px 12px', borderBottom: '1px solid #111a2a', color: '#2E7CFF' }}>
-                  {layer.z}
-                </td>
-                <td style={{ padding: '6px 12px', borderBottom: '1px solid #111a2a' }}>{layer.name}</td>
+              <tr key={layer.z} style={{ borderBottom: '1px solid #121C2B' }}>
+                <td style={{ padding: '8px 12px', color: '#2E7CFF', fontWeight: 600 }}>{layer.z}</td>
+                <td style={{ padding: '8px 12px', color: '#E8EEF9' }}>{layer.name}</td>
                 <td
                   style={{
-                    padding: '6px 12px',
-                    borderBottom: '1px solid #111a2a',
+                    padding: '8px 12px',
                     fontFamily: 'monospace',
                     color: '#7FB0FF',
+                    fontSize: '12px',
                   }}
                 >
                   {layer.file}
                 </td>
-                <td style={{ padding: '6px 12px', borderBottom: '1px solid #111a2a', color: '#8592a8' }}>
-                  {layer.anim}
-                </td>
+                <td style={{ padding: '8px 12px', color: '#8592A8' }}>{layer.desc}</td>
               </tr>
             ))}
           </tbody>
@@ -285,7 +416,7 @@ const LayeredAvatarTestPage: React.FC = () => {
   );
 };
 
-// ─── Toggle Control Component ─────────────────────────────────
+// ─── Reusable Toggle Component ──────────────────────────────────
 function ToggleControl({
   label,
   checked,
@@ -301,23 +432,25 @@ function ToggleControl({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: '8px 0',
-        borderBottom: '1px solid #111a2a',
+        padding: '10px 0',
+        borderBottom: '1px solid #141E30',
         fontSize: '13px',
         cursor: 'pointer',
+        userSelect: 'none',
       }}
     >
-      <span>{label}</span>
+      <span style={{ color: checked ? '#E8EEF9' : '#8592A8' }}>{label}</span>
       <div
         onClick={() => onChange(!checked)}
         style={{
-          width: '36px',
-          height: '20px',
-          borderRadius: '10px',
-          background: checked ? '#2E7CFF' : '#2a3a55',
+          width: '38px',
+          height: '22px',
+          borderRadius: '11px',
+          background: checked ? '#2E7CFF' : '#1E2A40',
           position: 'relative',
-          transition: 'background 200ms',
+          transition: 'background 200ms ease',
           cursor: 'pointer',
+          flexShrink: 0,
         }}
       >
         <div
@@ -325,11 +458,12 @@ function ToggleControl({
             width: '16px',
             height: '16px',
             borderRadius: '50%',
-            background: '#fff',
+            background: '#FFFFFF',
             position: 'absolute',
-            top: '2px',
-            left: checked ? '18px' : '2px',
-            transition: 'left 200ms',
+            top: '3px',
+            left: checked ? '19px' : '3px',
+            transition: 'left 200ms ease',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.3)',
           }}
         />
       </div>
