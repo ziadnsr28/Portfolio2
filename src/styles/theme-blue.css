@@ -1,0 +1,19 @@
+.hero-theme-blue {
+  --bg: #04060C;
+  --surface: #0B1220;
+  --accent: #2E7CFF;
+  --accent-soft: #7FB0FF;
+  --glow: rgba(46, 124, 255, 0.32);
+  --text: #E8EEF9;
+  --text-muted: #8592A8;
+}
+
+.hero-radial-glow {
+  background: radial-gradient(circle at 50% 36%, #0F2A6B 0%, rgba(15, 42, 107, 0.35) 42%, #04060C 75%);
+}
+
+.hero-headline-gradient {
+  background: linear-gradient(180deg, #E8EEF9 15%, #8592A8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

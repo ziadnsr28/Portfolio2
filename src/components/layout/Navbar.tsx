@@ -31,7 +31,7 @@ export const Navbar: React.FC = () => {
         <a href="#skills" className="hover:text-[#C8FF00] transition-colors">{t.nav.skills}</a>
         <a href="#projects" className="hover:text-[#C8FF00] transition-colors">{t.nav.projects}</a>
         <a href="#experience" className="hover:text-[#C8FF00] transition-colors">{t.nav.experience}</a>
-        <a href="#contact" className="hover:text-[#C8FF00] transition-colors">{t.nav.contact}</a>
+        <a href="#contact" data-avatar-mood="happy" className="hover:text-[#C8FF00] transition-colors">{t.nav.contact}</a>
       </nav>
 
       {/* Right: Available Badge, Language Switcher, Theme Toggle & Distinct CV Button */}
