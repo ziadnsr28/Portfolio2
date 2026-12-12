@@ -1,58 +1,72 @@
 @import "tailwindcss";
+@import "./v3.css";
 
 @theme {
-  --color-accent: #C8FF00;
-  --color-dark-bg: #0A0A0A;
-  --color-dark-surface: #111111;
-  --color-light-fg: #F5F5F0;
-  --color-gray-sec: #888888;
-  --color-gray-muted: #555555;
-  --color-border-dim: rgba(255, 255, 255, 0.10);
+  --color-accent: #3d7bff;
+  --color-dark-bg: #0b0b0b;
+  --color-dark-surface: #121212;
+  --color-light-fg: #f2efe8;
+  --color-gray-sec: #a8a8a0;
+  --color-gray-muted: #6b6b64;
+  --color-border-dim: rgba(242, 239, 232, 0.12);
 
-  --font-display: "Anton", "Bebas Neue", sans-serif;
-  --font-sans: "Space Grotesk", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Anton", sans-serif;
+  --font-sans: "Manrope", sans-serif;
+  --font-manrope: "Manrope", sans-serif;
+  --font-mono: "Manrope", sans-serif;
   --font-arabic: "Cairo", sans-serif;
 }
 
 :root {
-  --bg: #0A0A0A;
-  --fg: #F5F5F0;
-  --surface: #111111;
-  --surface-card: #0A0A0A;
-  --surface-elevated: #0D0D0D;
-  --border: rgba(255, 255, 255, 0.10);
-  --border-strong: rgba(255, 255, 255, 0.20);
-  --muted: #888888;
-  --dim: #555555;
-  --accent: #C8FF00;
-  --timeline-track: rgba(255, 255, 255, 0.15);
-  --grid-line: rgba(255, 255, 255, 0.03);
-  --stroke-outline: rgba(255, 255, 255, 0.12);
-  --scrollbar-track: #0A0A0A;
-  --scrollbar-thumb: #262626;
+  --bg: #0b0b0b;
+  --text: #f2efe8;
+  --fg: #f2efe8;
+  --surface: #121212;
+  --surface-card: #0f0f0f;
+  --surface-elevated: #161616;
+  --border: rgba(242, 239, 232, 0.12);
+  --border-strong: rgba(242, 239, 232, 0.22);
+  --hero-row-border: rgba(255, 255, 255, 0.18);
+  --muted: #a8a8a0;
+  --dim: #6b6b64;
+  --accent: #3d7bff;
+  --accent-hover: #7aa5ff;
+  --accent-soft: #3d7bff;
+  --accent-glow: transparent;
+  --timeline-track: rgba(242, 239, 232, 0.14);
+  --grid-line: transparent;
+  --stroke-outline: rgba(242, 239, 232, 0.14);
+  --scrollbar-track: #0b0b0b;
+  --scrollbar-thumb: #242424;
 }
 
 [data-theme="light"] {
-  --bg: #F8F9F5;
-  --fg: #111417;
-  --surface: #EDEDE8;
-  --surface-card: #FFFFFF;
-  --surface-elevated: #F1F3ED;
-  --border: rgba(0, 0, 0, 0.09);
-  --border-strong: rgba(0, 0, 0, 0.18);
-  --muted: #5C636B;
-  --dim: #8A929B;
-  --accent: #C8FF00;
-  --timeline-track: rgba(0, 0, 0, 0.12);
-  --grid-line: rgba(0, 0, 0, 0.04);
-  --stroke-outline: rgba(0, 0, 0, 0.10);
-  --scrollbar-track: #F8F9F5;
-  --scrollbar-thumb: #D1D5DB;
+  --bg: #f7f5f0;
+  --text: #0b0b0b;
+  --fg: #0b0b0b;
+  --surface: #efede6;
+  --surface-card: #ffffff;
+  --surface-elevated: #f2f0ea;
+  --border: rgba(11, 11, 11, 0.10);
+  --border-strong: rgba(11, 11, 11, 0.20);
+  --hero-row-border: rgba(0, 0, 0, 0.15);
+  --muted: #5e5d58;
+  --dim: #8a8880;
+  --accent: #1d4ed8;
+  --accent-hover: #3b6df0;
+  --accent-soft: #1d4ed8;
+  --accent-glow: transparent;
+  --timeline-track: rgba(11, 11, 11, 0.14);
+  --grid-line: transparent;
+  --stroke-outline: rgba(11, 11, 11, 0.12);
+  --scrollbar-track: #f7f5f0;
+  --scrollbar-thumb: #d5d2c8;
 }
 
-/* Sharp brutalist corners */
-*:not(.whatsapp-circle), *::before, *::after {
+/* Sharp brutalist corners (preserve circular WhatsApp button, floating glass navbar, pill CTA, and v3 sections) */
+*:not(.whatsapp-circle):not(.glass-navbar):not(.glass-mobile-panel):not(.rounded-pill):not(.v3-scope):not(.v3-scope *),
+*:not(.whatsapp-circle):not(.glass-navbar):not(.glass-mobile-panel):not(.rounded-pill):not(.v3-scope):not(.v3-scope *)::before,
+*:not(.whatsapp-circle):not(.glass-navbar):not(.glass-mobile-panel):not(.rounded-pill):not(.v3-scope):not(.v3-scope *)::after {
   border-radius: 0 !important;
 }
 
@@ -114,8 +128,8 @@ html[lang="ar"] .font-display-condensed {
 .tech-grid {
   background-size: 32px 32px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
 }
 
 /* Custom scrollbar */
@@ -123,13 +137,13 @@ html[lang="ar"] .font-display-condensed {
   width: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #0A0A0A;
+  background: var(--scrollbar-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #262626;
+  background: var(--scrollbar-thumb);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #C8FF00;
+  background: var(--accent);
 }
 
 /* Infinite Marquee moving to the right */

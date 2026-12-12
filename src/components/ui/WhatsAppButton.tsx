@@ -12,13 +12,13 @@ export const WhatsAppButton: React.FC = () => {
       rel="noopener noreferrer"
       aria-label="Contact on WhatsApp"
       style={{ borderRadius: '50%' }}
-      className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-[100] flex items-center justify-center w-12 h-12 sm:w-13 sm:h-13 bg-[#25D366] text-white shadow-[0_3px_12px_rgba(0,0,0,0.2)] hover:bg-[#20bd5a] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer whatsapp-circle rounded-full overflow-hidden"
+      className="fixed bottom-3 left-3 sm:bottom-4 sm:left-3 z-[100] flex items-center justify-center w-10 h-10 bg-[#25D366] text-white shadow-[0_3px_12px_rgba(0,0,0,0.2)] hover:bg-[#20bd5a] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer whatsapp-circle rounded-full overflow-hidden"
     >
       {/* Standard WhatsApp SVG Icon */}
       <svg
         viewBox="0 0 24 24"
-        width="26"
-        height="26"
+        width="21"
+        height="21"
         fill="currentColor"
         aria-hidden="true"
       >

@@ -2,10 +2,22 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ZIAD ELMEZAYEN — FRONT-END DEVELOPER</title>
-    
+    <meta name="theme-color" content="#0b0b0b" />
+    <title>Ziad Elmezayen — Front-End Developer</title>
+    <meta
+      name="description"
+      content="Front-End Developer in Cairo building fast, clean, responsive React and TypeScript interfaces."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ziad Elmezayen — Front-End Developer" />
+    <meta
+      property="og:description"
+      content="Front-End Developer in Cairo building fast, clean, responsive React and TypeScript interfaces."
+    />
+    <meta property="og:image" content="/avatar.webp" />
+
     <!-- Inline Theme Init (Prevents Flash) -->
     <script>
       (function() {
@@ -14,18 +26,29 @@
           var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
           var theme = (stored === 'dark' || stored === 'light') ? stored : (systemDark ? 'dark' : 'light');
           document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b0b0b' : '#f7f5f0');
         } catch (e) {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
       })();
     </script>
 
-    <!-- Google Fonts: Bebas Neue, Anton, Space Grotesk, JetBrains Mono, Cairo -->
+    <!-- Preload critical LCP hero avatar & Google Fonts (Anton, Manrope 500/800, Cairo 400/700, swap) -->
+    <link rel="preload" as="image" href="/avatar.webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;700&family=Manrope:wght@500;800&display=swap"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;700&family=Manrope:wght@500;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="bg-[var(--bg)] text-[var(--fg)] antialiased selection:bg-[#C8FF00] selection:text-black">
+  <body class="bg-[var(--bg)] text-[var(--fg)] antialiased selection:bg-[var(--accent)] selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

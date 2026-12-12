@@ -1,59 +1,99 @@
-import React, { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import React, { useEffect, useRef } from 'react'
 import { experiences } from '../../data/experience'
 import { TimelineItem } from '../ui/TimelineItem'
 import { useLanguage } from '../../hooks/useLanguage'
+import { gsap, prefersReducedMotion } from '../../lib/motion'
+import { useLineMaskReveal } from '../../lib/splitReveal'
 
-export const Experience: React.FC = () => {
+export const Experience = React.memo(function Experience() {
   const { t, language } = useLanguage()
+  const isArabic = language === 'ar'
+  const sectionRef = useRef<HTMLElement>(null)
+  const headingRef = useRef<HTMLHeadingElement>(null)
   const timelineRef = useRef<HTMLDivElement>(null)
+  const lineRef = useRef<HTMLDivElement>(null)
 
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ['start 75%', 'end 65%'],
-  })
+  useLineMaskReveal(headingRef, [language])
 
-  const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1])
+  useEffect(() => {
+    const timeline = timelineRef.current
+    const line = lineRef.current
+    if (!timeline || !line) return
+
+    if (prefersReducedMotion()) {
+      gsap.set(line, { scaleY: 1 })
+      return
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        line,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: timeline,
+            start: 'top 75%',
+            end: 'bottom 65%',
+            scrub: true,
+          },
+        }
+      )
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
 
   return (
-    <section id="experience" className="border-b border-[var(--border)] py-16 sm:py-24 px-6 sm:px-10 overflow-hidden">
-      {/* Section Header with Scroll Reveal */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
-        className="flex items-center justify-between font-mono-tech text-xs text-[var(--muted)] uppercase tracking-widest pb-12 sm:pb-16 border-b border-[var(--border)] mb-12 sm:mb-16"
-      >
-        <div className="flex items-center gap-3">
-          <span className="text-[#C8FF00]">04 //</span>
-          <span className="text-[var(--fg)]">{t.experience.heading}</span>
+    <section
+      ref={sectionRef}
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="v3-contain-section py-20 sm:py-28 px-6 sm:px-10 border-b border-[var(--v3-line)]"
+    >
+      <div className="max-w-[1280px] mx-auto">
+        <div className="mb-12 sm:mb-16">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--v3-accent)] mb-4">
+            {t.nav.experience}
+          </p>
+          <h2
+            ref={headingRef}
+            id="experience-heading"
+            className={`uppercase text-[var(--v3-text)] tracking-tight leading-[0.95] ${
+              isArabic ? 'font-arabic font-black leading-[1.15]' : 'font-display'
+            }`}
+            style={{ fontSize: 'clamp(2.4rem, 5vw, 4.2rem)' }}
+          >
+            {t.experience.heading}
+          </h2>
         </div>
-        <div className="tracking-wider text-[var(--muted)]">
-          {language === 'ar' ? 'المسار الزمني // 2026' : 'TIMELINE // 2026'}
-        </div>
-      </motion.div>
 
-      {/* Editorial Timeline Container */}
-      <div ref={timelineRef} className="relative max-w-4xl space-y-2">
-        {/* Background Track Line: dim/muted for entire length */}
-        <div className="absolute left-[3px] rtl:right-[3px] top-2 bottom-6 w-[2px] bg-[var(--timeline-track)]" />
+        <div ref={timelineRef} className="relative max-w-4xl">
+          {/* Background track line */}
+          <div className="absolute left-[3px] rtl:left-auto rtl:right-[3px] top-2 bottom-6 w-[2px] bg-[var(--v3-line)]" />
 
-        {/* Scroll-Linked Progress Overlay Line: progressively lights up in #C8FF00 */}
-        <motion.div
-          style={{ scaleY, transformOrigin: 'top' }}
-          className="absolute left-[3px] rtl:right-[3px] top-2 bottom-6 w-[2px] bg-[#C8FF00] shadow-[0_0_10px_rgba(200,255,0,0.6)] z-0"
-        />
-
-        {experiences.map((item, index) => (
-          <TimelineItem
-            key={item.id}
-            item={item}
-            index={index}
-            isLast={index === experiences.length - 1}
+          {/* Scrubbed GSAP blue progress line */}
+          <div
+            ref={lineRef}
+            style={{ transformOrigin: 'top center', transform: 'scaleY(0)' }}
+            className="absolute left-[3px] rtl:left-auto rtl:right-[3px] top-2 bottom-6 w-[2px] bg-[var(--v3-accent)] z-0"
           />
-        ))}
+
+          <div className="space-y-2">
+            {experiences.map((item, index) => (
+              <TimelineItem
+                key={item.id}
+                item={item}
+                index={index}
+                isLast={index === experiences.length - 1}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )
-}
+})
+
+export default Experience

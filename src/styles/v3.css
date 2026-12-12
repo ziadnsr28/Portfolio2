@@ -1,0 +1,405 @@
+/* Scoped v3 Design Tokens (uses exact Hero/Navbar flat --bg) */
+.v3-scope {
+  --v3-bg: var(--bg);
+  --v3-text: var(--text);
+  --v3-muted: var(--muted);
+  --v3-accent: var(--accent);
+  --v3-accent-hover: var(--accent-hover);
+  --v3-card: #121218;
+  --v3-card-elevated: #17171f;
+  --v3-line: #1f1f27;
+  --v3-spotlight: rgba(61, 123, 255, 0.14);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-manrope, "Manrope", sans-serif);
+}
+
+[data-theme="light"] .v3-scope {
+  --v3-bg: var(--bg);
+  --v3-text: var(--text);
+  --v3-muted: var(--muted);
+  --v3-accent: var(--accent);
+  --v3-accent-hover: var(--accent-hover);
+  --v3-card: #ffffff;
+  --v3-card-elevated: #efede6;
+  --v3-line: #dedad0;
+  --v3-spotlight: rgba(29, 78, 216, 0.09);
+}
+
+html[lang="ar"] .v3-scope {
+  font-family: var(--font-arabic, "Cairo", sans-serif);
+}
+
+/* Hide real Navbar logo while IntroLoader traveling lockup is active (no Navbar.tsx edits needed) */
+html.v3-intro-active header a[aria-label="Ziad Elmezayen"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Unified Pill Button */
+.v3-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 48px;
+  padding: 0 26px;
+  border-radius: 999px !important;
+  font-size: 14px;
+  font-weight: 800;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, filter 180ms ease;
+  cursor: pointer;
+}
+
+.v3-pill-btn-primary {
+  background-color: var(--v3-accent);
+  color: var(--bg);
+}
+
+.v3-pill-btn-primary:hover {
+  background-color: var(--v3-accent-hover);
+  filter: brightness(1.06);
+}
+
+.v3-pill-btn-outline {
+  background-color: transparent;
+  color: var(--v3-text);
+  border: 1px solid var(--v3-line);
+}
+
+.v3-pill-btn-outline:hover {
+  border-color: var(--v3-accent);
+  color: var(--v3-accent);
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="light"] .v3-pill-btn-outline:hover {
+  background-color: rgba(11, 11, 11, 0.04);
+}
+
+/* Circular dot helper immune to global border-radius reset */
+.v3-intro-dot {
+  border-radius: 9999px !important;
+}
+
+/* Preserve pill & rounded corners inside v3-scope */
+.v3-scope .v3-rounded-pill,
+.v3-scope .v3-rounded-dot,
+.v3-scope .v3-rounded-bar {
+  border-radius: 999px !important;
+}
+
+.v3-scope .v3-rounded-card {
+  border-radius: 24px !important;
+}
+
+.v3-scope .v3-rounded-frame {
+  border-radius: 16px !important;
+}
+
+/* Spotlight Bento / Service / Project Cards */
+.v3-spotlight-card {
+  position: relative;
+  background-color: var(--v3-card);
+  border: 1px solid var(--v3-line);
+  border-radius: 24px !important;
+  overflow: hidden;
+  transition: border-color 200ms ease;
+}
+
+.v3-spotlight-card:hover {
+  border-color: rgba(61, 123, 255, 0.35);
+}
+
+[data-theme="light"] .v3-spotlight-card:hover {
+  border-color: rgba(29, 78, 216, 0.3);
+}
+
+.v3-spotlight-card::before {
+  content: "";
+  position: absolute;
+  top: -260px;
+  left: -260px;
+  width: 520px;
+  height: 520px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  transform: translate3d(var(--mx, -999px), var(--my, -999px), 0);
+  background: radial-gradient(
+    circle at center,
+    var(--v3-spotlight),
+    transparent 65%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v3-spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Seamless Two-Row Marquee (each row on its own compositor layer, transform-only) */
+.v3-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  transform: translateZ(0);
+  contain: layout style;
+}
+
+.v3-contain-section {
+  contain: layout paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 680px;
+}
+
+.v3-sticky-card-contain {
+  contain: layout paint;
+}
+
+.v3-marquee-edge-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+/* Solid alternating contrast avoids expensive text-stroke repaints every frame */
+.v3-outlined-word {
+  color: var(--v3-text) !important;
+  -webkit-text-fill-color: currentColor !important;
+  -webkit-text-stroke: 0 transparent;
+  opacity: 0.45;
+}
+
+[data-theme="light"] .v3-outlined-word {
+  color: var(--v3-text) !important;
+}
+
+/* Glass skill chip (static surface without animated backdrop-filter) */
+.v3-skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--v3-text);
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.v3-skill-chip:hover {
+  border-color: var(--v3-accent);
+  color: var(--v3-accent);
+}
+
+[data-theme="light"] .v3-skill-chip {
+  border-color: rgba(11, 11, 11, 0.14);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+/* Link underline sweep: grows from left on hover, retracts to right on leave */
+.v3-link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.v3-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.v3-link-underline:hover::after,
+.v3-link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* SplitText line clip safety */
+.v3-split-line {
+  display: block;
+}
+
+/* Services card hover border + top accent draw (desktop fine-pointer) */
+.v3-service-card {
+  transition: border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.v3-service-topline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--v3-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v3-service-card:hover {
+    border-color: var(--v3-accent);
+  }
+  .v3-service-card:hover .v3-service-topline {
+    transform: scaleX(1);
+  }
+}
+
+/* Contact email hover text-roll effect (0.5s expoOut) */
+.v3-roll-primary,
+.v3-roll-secondary {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.v3-roll-secondary {
+  transform: translateY(100%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v3-email-roll:hover .v3-roll-primary,
+  .v3-email-roll:focus-visible .v3-roll-primary {
+    transform: translateY(-100%);
+  }
+  .v3-email-roll:hover .v3-roll-secondary,
+  .v3-email-roll:focus-visible .v3-roll-secondary {
+    transform: translateY(0);
+  }
+}
+
+/* Contact input underline focus draw from left to right */
+.v3-input-focus-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: var(--v3-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.v3-input-wrap:focus-within .v3-input-focus-line {
+  transform: scaleX(1);
+}
+
+/* Checkmark stroke-dashoffset draw animation */
+@keyframes v3-draw-check {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.v3-check-draw-path {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  animation: v3-draw-check 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-link-underline::after,
+  .v3-service-card,
+  .v3-service-topline,
+  .v3-roll-primary,
+  .v3-roll-secondary,
+  .v3-input-focus-line {
+    transition: none !important;
+  }
+  .v3-check-draw-path {
+    animation: none !important;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Sticky stacking cards on ALL screen sizes (mobile + desktop, no large shadow paint cost) */
+.v3-sticky-card {
+  position: sticky;
+  top: calc(var(--navbar-bottom, 70px) + 12px + (var(--card-index, 0) * 14px));
+}
+
+[data-theme="light"] .v3-sticky-card {
+  box-shadow: none;
+}
+
+@media (min-width: 1024px) {
+  .v3-sticky-card {
+    top: calc(var(--navbar-bottom, 70px) + 16px + (var(--card-index, 0) * 20px));
+  }
+}
+
+.v3-project-card-radius {
+  border-radius: 24px !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* View Transitions circular theme switch */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Accessible focus-visible outlines */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Print-safe styling (CV / resume printability) */
+@media print {
+  header,
+  .whatsapp-circle,
+  [role="dialog"],
+  button {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0b0b0b !important;
+  }
+}

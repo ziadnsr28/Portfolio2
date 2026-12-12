@@ -1,6 +1,10 @@
 export interface Project {
   id: string
   title: string
+  image: string
+  imageSrcSet?: string
+  imageWidth: number
+  imageHeight: number
   category: {
     en: string
     ar: string
@@ -17,14 +21,52 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'e-commerce',
+    title: 'FreshCart',
+    image: '/projects/e-commerce.webp',
+    imageSrcSet:
+      '/projects/e-commerce-800w.webp 800w, /projects/e-commerce-1200w.webp 1200w, /projects/e-commerce.webp 1600w',
+    imageWidth: 1600,
+    imageHeight: 2800,
+    category: {
+      en: 'FULL-STACK / E-COMMERCE',
+      ar: 'تجارة إلكترونية / تطوير متكامل',
+    },
+    description: {
+      en: 'Multi-page e-commerce store built with Next.js App Router, NextAuth, and the RouteMisr REST API. Features category and brand filtering, product image galleries, synced cart and wishlist state, address and order management, and cash or online checkout validated with React Hook Form and Zod.',
+      ar: 'متجر إلكتروني متعدد الصفحات باستخدام Next.js App Router وNextAuth وواجهة برمجة RouteMisr. يتضمن تصفح الفئات والعلامات التجارية، معرض صور للمنتجات، مزامنة السلة والمفضلة، إدارة العناوين والطلبات، والدفع نقداً أو إلكترونياً مع التحقق عبر React Hook Form وZod.',
+    },
+    tags: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Redux Toolkit',
+      'NextAuth',
+      'React Hook Form',
+      'Zod',
+      'shadcn/ui',
+      'Radix UI',
+      'Sonner',
+    ],
+    liveUrl: 'https://e-ecommerce-xboy.vercel.app',
+    githubUrl: 'https://github.com/ziadnsr28/e-ecommerce',
+    featured: true,
+  },
+  {
     id: 'contacthub',
     title: 'ContactHub',
+    image: '/projects/contacthub.webp',
+    imageSrcSet:
+      '/projects/contacthub-800w.webp 800w, /projects/contacthub-1200w.webp 1200w, /projects/contacthub.webp 1600w',
+    imageWidth: 1600,
+    imageHeight: 1000,
     category: {
       en: 'DASHBOARD / INTERFACE STUDY',
       ar: 'لوحة تحكم / دراسة واجهة',
     },
     description: {
-      en: 'Smart contact management dashboard with dynamic search filtering, real-time analytics, and dark-mode glassmorphic UI. Engineered for fast, responsive data manipulation and seamless client-side storage.',
+      en: 'Smart contact management dashboard with dynamic search filtering, real-time analytics, and dark-mode glassmorphic UI. Built for fast client-side data handling and persistent local storage.',
       ar: 'لوحة تحكم ذكية لإدارة جهات الاتصال تتميز بالبحث والفلترة الديناميكية، تحليلات فورية، وواجهة زجاجية تفاعلية. مصممة لمعالجة البيانات بسرعة وتجربة استخدام سلسة.',
     },
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Local Storage', 'DOM Manipulation'],
@@ -35,6 +77,11 @@ export const projects: Project[] = [
   {
     id: 'quizmaster',
     title: 'QuizMaster',
+    image: '/projects/quizmaster.webp',
+    imageSrcSet:
+      '/projects/quizmaster-800w.webp 800w, /projects/quizmaster-1200w.webp 1200w, /projects/quizmaster.webp 1600w',
+    imageWidth: 1600,
+    imageHeight: 1000,
     category: {
       en: 'GAME LOGIC / INTERFACE STUDY',
       ar: 'منطق ألعاب / دراسة واجهة',
@@ -51,8 +98,13 @@ export const projects: Project[] = [
   {
     id: 'developer-portfolio',
     title: 'Developer Portfolio',
+    image: '/projects/developer-portfolio.webp',
+    imageSrcSet:
+      '/projects/developer-portfolio-800w.webp 800w, /projects/developer-portfolio-1200w.webp 1200w, /projects/developer-portfolio.webp 1600w',
+    imageWidth: 1600,
+    imageHeight: 2800,
     category: {
-      en: 'NARRATIVE / CASE-STUDY STUDY',
+      en: 'NARRATIVE / CASE-STUDY',
       ar: 'سرد رقمي / دراسة حالة',
     },
     description: {
@@ -67,6 +119,11 @@ export const projects: Project[] = [
   {
     id: 'cosmos',
     title: 'COSMOS',
+    image: '/projects/cosmos.webp',
+    imageSrcSet:
+      '/projects/cosmos-800w.webp 800w, /projects/cosmos-1200w.webp 1200w, /projects/cosmos.webp 1600w',
+    imageWidth: 1600,
+    imageHeight: 1000,
     category: {
       en: 'DATA VISUALIZATION / EXPLORATION',
       ar: 'تصور البيانات / استكشاف الفضاء',
@@ -83,6 +140,11 @@ export const projects: Project[] = [
   {
     id: 'pizza-house',
     title: 'Pizza House',
+    image: '/projects/pizza-house.webp',
+    imageSrcSet:
+      '/projects/pizza-house-800w.webp 800w, /projects/pizza-house-1200w.webp 1200w, /projects/pizza-house.webp 1600w',
+    imageWidth: 1600,
+    imageHeight: 2800,
     category: {
       en: 'FULL-STACK / PRODUCT STUDY',
       ar: 'تطوير متكامل / دراسة منتج',
@@ -99,6 +161,11 @@ export const projects: Project[] = [
   {
     id: 'social-app',
     title: 'Social App',
+    image: '/projects/social-app.webp',
+    imageSrcSet:
+      '/projects/social-app-800w.webp 800w, /projects/social-app-1200w.webp 1200w, /projects/social-app.webp 1600w',
+    imageWidth: 1600,
+    imageHeight: 1000,
     category: {
       en: 'FULL-STACK / SOCIAL PLATFORM',
       ar: 'تطوير متكامل / منصة اجتماعية',
@@ -115,6 +182,11 @@ export const projects: Project[] = [
   {
     id: 'adasa',
     title: 'Adasa – Photography Blog',
+    image: '/projects/adasa.webp',
+    imageSrcSet:
+      '/projects/adasa-800w.webp 800w, /projects/adasa-1200w.webp 1200w, /projects/adasa.webp 1600w',
+    imageWidth: 1600,
+    imageHeight: 2800,
     category: {
       en: 'CONTENT / ROUTING STUDY',
       ar: 'إدارة محتوى / دراسة توجيه',

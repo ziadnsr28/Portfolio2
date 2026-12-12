@@ -331,7 +331,10 @@ export function useAvatar(
     const sources = sourcesRef.current;
 
     const handleTriggerEnter = (e: Event) => {
-      const target = (e.target as HTMLElement)?.closest('[data-avatar-mood]') as HTMLElement | null;
+      const target =
+        e.target instanceof Element
+          ? (e.target.closest('[data-avatar-mood]') as HTMLElement | null)
+          : null;
       if (!target) return;
       const requested = target.getAttribute('data-avatar-mood') as Mood;
       if (ALL_MOODS.includes(requested)) {
@@ -345,7 +348,10 @@ export function useAvatar(
     };
 
     const handleTriggerLeave = (e: Event) => {
-      const target = (e.target as HTMLElement)?.closest('[data-avatar-mood]') as HTMLElement | null;
+      const target =
+        e.target instanceof Element
+          ? (e.target.closest('[data-avatar-mood]') as HTMLElement | null)
+          : null;
       if (!target) return;
       sources.delete('trigger');
       recalculateMood();

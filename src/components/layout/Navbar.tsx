@@ -1,62 +1,129 @@
-import React from 'react'
-import { FileDown } from 'lucide-react'
+import React, { useState } from 'react'
+import { Menu, X } from 'lucide-react'
 import { useLanguage } from '../../hooks/useLanguage'
 import { LanguageSwitcher } from '../ui/LanguageSwitcher'
 import { ThemeToggle } from '../ui/ThemeToggle'
+import Logo from '../Logo'
+import '../../styles/theme-blue.css'
 
 export const Navbar: React.FC = () => {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  const isArabic = language === 'ar'
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  const navLinks = [
+    { href: '#about', label: t.nav.about },
+    { href: '#skills', label: t.nav.skills },
+    { href: '#projects', label: t.nav.projects },
+    { href: '#experience', label: t.nav.experience },
+    { href: '#contact', label: t.nav.contact },
+  ]
+
+  const cvLabel = isArabic ? 'تحميل السيرة الذاتية' : 'Download CV'
 
   return (
-    <header className="sticky top-0 z-[100] bg-[var(--bg)]/90 backdrop-blur-md border-b border-[var(--border)] px-4 sm:px-8 py-3.5 flex items-center justify-between transition-colors duration-200">
-      {/* Left: ZE Monogram & Practice Tag */}
-      <div className="flex items-center gap-4">
+    <header
+      className={`fixed top-[20px] left-1/2 -translate-x-1/2 w-[min(1049px,calc(100%-32px))] z-[120] ${
+        isArabic ? 'font-arabic' : 'font-manrope'
+      }`}
+    >
+      {/* Floating Glass Pill (height: 50px, padding: 0 28px) */}
+      <div className="glass-navbar h-[50px] px-[28px] flex items-center justify-between gap-4">
+        {/* Start: Logo (no hover color change, links to top) */}
         <a
-          href="#"
-          className="flex items-center gap-2 group"
-          aria-label="Home"
+          href="#top"
+          aria-label="Ziad Elmezayen"
+          className="shrink-0 inline-flex items-center"
         >
-          <span className="w-7 h-7 border border-[#C8FF00] bg-[var(--surface-card)] text-[#C8FF00] font-mono-tech text-xs font-bold flex items-center justify-center tracking-tighter group-hover:bg-[#C8FF00] group-hover:text-black transition-colors shadow-xs">
-            ZE
-          </span>
+          <Logo variant="horizontal" height={28} />
         </a>
-        <span className="hidden lg:inline-block font-mono-tech text-[10px] text-[var(--muted)] uppercase tracking-widest">
-          INDEPENDENT FRONT-END PRACTICE
-        </span>
-      </div>
 
-      {/* Center: Editorial Nav Links */}
-      <nav className="hidden md:flex items-center gap-8 font-mono-tech text-[11px] text-[var(--muted)] tracking-widest uppercase">
-        <a href="#about" className="hover:text-[#C8FF00] transition-colors">{t.nav.about}</a>
-        <a href="#skills" className="hover:text-[#C8FF00] transition-colors">{t.nav.skills}</a>
-        <a href="#projects" className="hover:text-[#C8FF00] transition-colors">{t.nav.projects}</a>
-        <a href="#experience" className="hover:text-[#C8FF00] transition-colors">{t.nav.experience}</a>
-        <a href="#contact" data-avatar-mood="happy" className="hover:text-[#C8FF00] transition-colors">{t.nav.contact}</a>
-      </nav>
+        {/* Center: Nav Links (white by default, accent blue on hover in 150ms) */}
+        <nav
+          aria-label="Primary"
+          className="hidden md:flex items-center gap-7 text-[14px] font-medium"
+        >
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
 
-      {/* Right: Available Badge, Language Switcher, Theme Toggle & Distinct CV Button */}
-      <div className="flex items-center gap-2.5 sm:gap-3.5 font-mono-tech text-[11px]">
-        <div className="hidden sm:flex items-center gap-2 text-[#C8FF00] tracking-wider uppercase mr-1">
-          <span className="w-1.5 h-1.5 bg-[#C8FF00] animate-pulse inline-block" />
-          <span>{t.hero.availableShort || 'AVAILABLE FOR WORK'}</span>
+        {/* End (Desktop): Language, Theme, Download CV ↗ */}
+        <div className="hidden md:flex items-center gap-5 shrink-0">
+          <LanguageSwitcher />
+          <ThemeToggle />
+
+          <a
+            href="/Ziad_Elmezayen_CV_Cairo.pdf"
+            download="Ziad_Elmezayen_CV_Cairo.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-[14px] font-extrabold text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150"
+          >
+            <span>{cvLabel}</span>
+            <span aria-hidden="true" className="rtl:inline-block rtl:-scale-x-100">
+              ↗
+            </span>
+          </a>
         </div>
-        <LanguageSwitcher />
-        <ThemeToggle />
 
-        {/* Distinct Accent CV Call-To-Action Button */}
-        <a
-          href="/Ziad_Elmezayen_CV_Cairo.pdf"
-          download="Ziad_Elmezayen_CV_Cairo.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Download CV / تحميل السيرة الذاتية"
-          aria-label="Download CV"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#C8FF00] bg-[#C8FF00] text-black font-bold text-xs tracking-wider uppercase hover:bg-transparent hover:text-[#C8FF00] transition-all duration-200 shadow-xs cursor-pointer ml-1"
+        {/* End (Mobile < 768px): Menu Toggle Button */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          className="md:hidden inline-flex items-center justify-center p-1 text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150 cursor-pointer"
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
         >
-          <FileDown size={14} className="stroke-[2.5]" />
-          <span>CV</span>
-        </a>
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </div>
+
+      {/* Mobile Glass Dropdown Panel */}
+      {menuOpen && (
+        <nav
+          aria-label="Mobile Navigation"
+          className="glass-mobile-panel md:hidden mt-2.5 px-7 py-5 flex flex-col gap-3.5 text-[15px] font-medium"
+        >
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+              className="text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150"
+            >
+              {link.label}
+            </a>
+          ))}
+
+          <div className="pt-2 border-t border-[var(--hero-row-border)] flex items-center justify-between gap-4">
+            <a
+              href="/Ziad_Elmezayen_CV_Cairo.pdf"
+              download="Ziad_Elmezayen_CV_Cairo.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+              className="inline-flex items-center gap-1 text-[14px] font-extrabold text-[var(--text)] hover:text-[var(--accent)] transition-colors duration-150"
+            >
+              <span>{cvLabel}</span>
+              <span aria-hidden="true" className="rtl:inline-block rtl:-scale-x-100">
+                ↗
+              </span>
+            </a>
+
+            <div className="flex items-center gap-4">
+              <LanguageSwitcher />
+              <ThemeToggle />
+            </div>
+          </div>
+        </nav>
+      )}
     </header>
   )
 }

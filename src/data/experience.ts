@@ -19,11 +19,11 @@ export const experiences: ExperienceItem[] = [
   {
     id: 'web-foundations',
     period: {
-      en: 'Feb 2026',
+      en: 'FEB 2026',
       ar: 'فبراير 2026',
     },
     title: {
-      en: 'Web Foundations',
+      en: 'Web foundations',
       ar: 'أساسيات الويب',
     },
     description: {
@@ -35,12 +35,12 @@ export const experiences: ExperienceItem[] = [
   {
     id: 'framework-mastery',
     period: {
-      en: '2026',
-      ar: '2026',
+      en: 'MID 2026',
+      ar: 'منتصف 2026',
     },
     title: {
-      en: 'Learning Milestones & Framework Mastery',
-      ar: 'إتقان أطر العمل والتقنيات الحديثة',
+      en: 'Framework mastery',
+      ar: 'إتقان أطر العمل',
     },
     description: {
       en: 'Deepening front-end practice through modern JavaScript, TypeScript, React, Tailwind CSS, and API-driven interfaces.',
@@ -51,12 +51,12 @@ export const experiences: ExperienceItem[] = [
   {
     id: 'project-experience',
     period: {
-      en: '2026',
-      ar: '2026',
+      en: 'LATE 2026',
+      ar: 'أواخر 2026',
     },
     title: {
-      en: 'Project Experience & Application Development',
-      ar: 'تطوير التطبيقات والخبرة العملية بالمشاريع',
+      en: 'Real applications',
+      ar: 'تطبيقات حقيقية',
     },
     description: {
       en: 'Applying concepts through interactive dashboards, quiz experiences, personal portfolio work, and exploration tools.',
@@ -67,12 +67,12 @@ export const experiences: ExperienceItem[] = [
   {
     id: 'current-goals',
     period: {
-      en: 'Present',
-      ar: 'الحالي',
+      en: 'NOW',
+      ar: 'الآن',
     },
     title: {
-      en: 'Current Goals & Advanced Learning',
-      ar: 'الأهداف الحالية والتعلم المتقدم',
+      en: 'Next.js, SSR & Redux Toolkit',
+      ar: 'Next.js و SSR و Redux Toolkit',
     },
     description: {
       en: 'Mastering Next.js, SSR, Redux Toolkit while seeking a Junior React Developer role.',

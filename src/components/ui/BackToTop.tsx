@@ -22,7 +22,7 @@ export const BackToTop: React.FC = () => {
           type="button"
           aria-label={label}
           onClick={() => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })}
-          className="fixed bottom-[4.5rem] right-6 sm:bottom-[5.25rem] sm:right-8 z-[100] inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center border border-[var(--border)] bg-[var(--surface-card)] text-[var(--fg)] hover:border-[#C8FF00] hover:text-[#C8FF00] transition-colors duration-200 cursor-pointer shadow-md"
+          className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-[100] inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-card)] text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-200 cursor-pointer shadow-md whatsapp-circle"
           initial={reduce ? { opacity: 0 } : { opacity: 0, rotate: -90, y: 12 }}
           animate={reduce ? { opacity: 1 } : { opacity: 1, rotate: 0, y: 0 }}
           exit={reduce ? { opacity: 0 } : { opacity: 0, rotate: 45, y: 8 }}

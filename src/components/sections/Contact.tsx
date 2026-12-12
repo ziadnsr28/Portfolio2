@@ -1,7 +1,9 @@
-import React, { useState } from 'react'
-import { motion } from 'framer-motion'
-import { ArrowUpRight, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react'
+import React, { useEffect, useRef, useState } from 'react'
+import { Check, Copy, Loader2, AlertCircle } from 'lucide-react'
 import { useLanguage } from '../../hooks/useLanguage'
+import { DURATIONS, gsap, GSAP_EASE, prefersReducedMotion } from '../../lib/motion'
+import { useLineMaskReveal } from '../../lib/splitReveal'
+import { useMagnetic } from '../../lib/magnetic'
 
 interface FormData {
   name: string
@@ -15,8 +17,32 @@ interface FormErrors {
   message?: string
 }
 
-export const Contact: React.FC = () => {
+const EMAIL_ADDRESS = 'ziadnsr28@gmail.com'
+
+const AnimatedCheckmark: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={`w-4 h-4 shrink-0 ${className}`}
+    aria-hidden="true"
+  >
+    <path d="M5 13l4 4L19 7" className="v3-check-draw-path" />
+  </svg>
+)
+
+export const Contact: React.FC = React.memo(function Contact() {
   const { t, language } = useLanguage()
+  const isArabic = language === 'ar'
+
+  const sectionRef = useRef<HTMLElement>(null)
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  const descRef = useRef<HTMLParagraphElement>(null)
+  const submitBtnRef = useRef<HTMLButtonElement>(null)
+
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
@@ -25,11 +51,54 @@ export const Contact: React.FC = () => {
   const [errors, setErrors] = useState<FormErrors>({})
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState<string>('')
+  const [copied, setCopied] = useState(false)
+
+  useLineMaskReveal(headingRef, [language])
+  useMagnetic(submitBtnRef, status !== 'submitting')
+
+  useEffect(() => {
+    const desc = descRef.current
+    if (!desc) return
+
+    const reduce = prefersReducedMotion()
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        desc,
+        { opacity: 0, y: reduce ? 0 : 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: reduce ? DURATIONS.micro : DURATIONS.standard,
+          ease: GSAP_EASE.expoOut,
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: desc,
+            start: 'top 86%',
+            once: true,
+          },
+        }
+      )
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [language])
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL_ADDRESS)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2400)
+    } catch {
+      window.location.href = `mailto:${EMAIL_ADDRESS}`
+    }
+  }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
     setFormData((prev) => ({ ...prev, [name]: value }))
-    // Clear error for that field if user starts typing
+    if (status === 'success' || status === 'error') {
+      setStatus('idle')
+    }
     if (errors[name as keyof FormErrors]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }))
     }
@@ -38,29 +107,24 @@ export const Contact: React.FC = () => {
   const validate = (): boolean => {
     const newErrors: FormErrors = {}
     if (!formData.name.trim()) {
-      newErrors.name = language === 'ar' ? 'يرجى إدخال الاسم' : 'Name is required'
+      newErrors.name = isArabic ? 'يرجى إدخال الاسم' : 'Name is required'
     }
-
     if (!formData.email.trim()) {
-      newErrors.email = language === 'ar' ? 'يرجى إدخال البريد الإلكتروني' : 'Email is required'
-    } else {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-      if (!emailRegex.test(formData.email.trim())) {
-        newErrors.email = language === 'ar' ? 'يرجى إدخال بريد إلكتروني صالح' : 'Please enter a valid email address'
-      }
+      newErrors.email = isArabic ? 'يرجى إدخال البريد الإلكتروني' : 'Email is required'
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      newErrors.email = isArabic
+        ? 'يرجى إدخال بريد إلكتروني صالح'
+        : 'Please enter a valid email address'
     }
-
     if (!formData.message.trim()) {
-      newErrors.message = language === 'ar' ? 'يرجى إدخال الرسالة' : 'Message is required'
+      newErrors.message = isArabic ? 'يرجى إدخال الرسالة' : 'Message is required'
     }
-
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-
     if (!validate()) return
 
     setStatus('submitting')
@@ -94,7 +158,7 @@ export const Contact: React.FC = () => {
     } catch {
       setStatus('error')
       setErrorMessage(
-        language === 'ar'
+        isArabic
           ? 'حدث خطأ أثناء إرسال الرسالة، يرجى المحاولة مرة أخرى أو مراسلتي مباشرة عبر البريد الإلكتروني.'
           : 'An error occurred while sending the message. Please try again or email directly.'
       )
@@ -102,228 +166,251 @@ export const Contact: React.FC = () => {
   }
 
   return (
-    <section id="contact" className="border-b border-[var(--border)] py-16 sm:py-24 px-6 sm:px-10 overflow-hidden">
-      {/* Section Header with Scroll Reveal */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
-        className="flex items-center justify-between font-mono-tech text-xs text-[var(--muted)] uppercase tracking-widest pb-10 sm:pb-14 border-b border-[var(--border)] mb-12 sm:mb-16"
-      >
-        <div className="flex items-center gap-3">
-          <span className="text-[#C8FF00]">05 //</span>
-          <span className="text-[var(--fg)]">{t.nav.contact}</span>
-        </div>
-        <div className="tracking-wider text-[var(--muted)]">
-          {language === 'ar' ? 'تواصل معي // 2026' : 'GET IN TOUCH // 2026'}
-        </div>
-      </motion.div>
+    <section
+      ref={sectionRef}
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="v3-contain-section py-20 sm:py-28 px-6 sm:px-10 border-b border-[var(--v3-line)]"
+    >
+      <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        {/* Left Column: Heading, Availability, Location & Status */}
+        <div className="lg:col-span-5 space-y-8">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--v3-accent)]">
+            {t.nav.contact}
+          </p>
 
-      {/* Main 2-Column Contact Composition */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        {/* Left: Massive Typographic Headline with Scroll Reveal */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="lg:col-span-6 space-y-8"
-        >
-          <h2 className="font-display-condensed text-7xl sm:text-8xl lg:text-[7.5rem] uppercase tracking-tighter leading-[0.80]">
-            {language === 'ar' ? (
-              <>
-                <span className="text-[var(--fg)] block">دعنا</span>
-                <span className="text-[#C8FF00] block">نتحدث.</span>
-              </>
-            ) : (
-              <>
-                <span className="text-[var(--fg)] block">LET'S</span>
-                <span className="text-[#C8FF00] block">TALK.</span>
-              </>
-            )}
+          <h2
+            ref={headingRef}
+            id="contact-heading"
+            className={`uppercase text-[var(--v3-text)] tracking-tight leading-[0.9] ${
+              isArabic ? 'font-arabic font-black leading-[1.1]' : 'font-display'
+            }`}
+            style={{ fontSize: 'clamp(3.2rem, 7vw, 5.75rem)' }}
+          >
+            {isArabic ? 'دعنا نتحدث.' : "Let's talk."}
           </h2>
 
-          <div className="space-y-3 font-mono-tech text-xs text-[var(--muted)] uppercase tracking-widest pt-2">
-            <p className="max-w-md leading-relaxed">
-              {t.contact.description}
-            </p>
-            <div className="flex items-center gap-3 text-[var(--fg)] pt-2">
-              <span className="text-[#C8FF00] font-semibold">[ LOCATION ]</span>
-              <span>{t.hero.location}</span>
+          <p
+            ref={descRef}
+            className="text-base sm:text-lg leading-relaxed text-[var(--v3-muted)] max-w-md"
+          >
+            {t.contact.description}
+          </p>
+
+          <div className="space-y-4 pt-2 border-t border-[var(--v3-line)] text-sm">
+            <div className="flex items-center justify-between pt-4">
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--v3-muted)]">
+                {t.contact.location}
+              </span>
+              <span className="font-semibold text-[var(--v3-text)]">
+                {isArabic ? 'القاهرة، مصر' : 'Cairo, Egypt'}
+              </span>
             </div>
-            <div className="flex items-center gap-3 text-[var(--fg)]">
-              <span className="text-[#C8FF00] font-semibold">[ STATUS ]</span>
-              <span>{t.hero.availableShort || 'OPEN FOR OPPORTUNITIES'}</span>
+
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--v3-muted)]">
+                {isArabic ? 'الحالة' : 'Status'}
+              </span>
+              <span className="inline-flex items-center gap-2 font-semibold text-[var(--v3-text)]">
+                <span className="w-2 h-2 bg-emerald-400 animate-pulse v3-rounded-dot inline-block" />
+                <span>{isArabic ? 'متاح للعمل' : 'Available for work'}</span>
+              </span>
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        {/* Right: Direct Email, Socials & Minimalist Form with Scroll Reveal */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
-          className="lg:col-span-6 space-y-8"
-        >
-          {/* Prominent Direct Email */}
-          <div className="border-b border-[var(--border)] pb-6 space-y-4">
-            <div>
-              <span className="font-mono-tech text-[10px] text-[var(--dim)] uppercase tracking-widest block mb-2">
-                DIRECT INQUIRIES //
-              </span>
-              <a
-                href="mailto:ziadnsr28@gmail.com"
-                className="font-display-condensed text-xl sm:text-2xl text-[var(--fg)] hover:text-[#C8FF00] transition-colors uppercase tracking-tight flex items-center justify-between"
+        {/* Right Column: Copy Email + Socials + Underlined Form */}
+        <div className="lg:col-span-7 space-y-10">
+          {/* Email Copy Button + Social Links */}
+          <div className="space-y-4 pb-8 border-b border-[var(--v3-line)]">
+            <div className="relative flex flex-wrap items-center justify-between gap-4">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="group v3-email-roll inline-flex items-center gap-3 text-xl sm:text-3xl font-extrabold lowercase tracking-tight text-[var(--v3-text)] cursor-pointer"
+                aria-label="Copy email address"
               >
-                <span>ZIADNSR28@GMAIL.COM</span>
-                <ArrowUpRight size={18} className="text-[#C8FF00]" />
-              </a>
+                <span dir="ltr" className="v3-roll-clip relative inline-block overflow-hidden align-top leading-[1.28] py-[1px]">
+                  <span className="v3-roll-primary block">{EMAIL_ADDRESS}</span>
+                  <span
+                    aria-hidden="true"
+                    className="v3-roll-secondary block absolute inset-x-0 top-[1px] text-[var(--v3-accent)]"
+                  >
+                    {EMAIL_ADDRESS}
+                  </span>
+                </span>
+                {copied ? (
+                  <Check size={20} className="text-emerald-400 shrink-0" />
+                ) : (
+                  <Copy
+                    size={18}
+                    className="text-[var(--v3-muted)] group-hover:text-[var(--v3-accent)] transition-colors duration-300 shrink-0"
+                  />
+                )}
+              </button>
+
+              {copied && (
+                <span
+                  role="status"
+                  className="px-3.5 py-1.5 bg-[var(--v3-card)] border border-[var(--v3-line)] v3-rounded-pill text-xs font-bold text-[var(--v3-accent)]"
+                >
+                  {isArabic ? 'تم نسخ البريد' : 'Email copied'}
+                </span>
+              )}
             </div>
 
-            {/* Direct Social Links */}
-            <div className="flex items-center gap-6 pt-2 font-mono-tech text-xs uppercase tracking-widest border-t border-[var(--border)]/50">
+            <div className="flex items-center gap-6 text-sm font-bold">
               <a
                 href="https://github.com/ziadnsr28"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[var(--muted)] hover:text-[#C8FF00] transition-colors"
+                className="v3-link-underline text-[var(--v3-muted)] hover:text-[var(--v3-accent)] transition-colors duration-300"
               >
-                <span>GITHUB</span>
-                <ArrowUpRight size={13} className="text-[#C8FF00]" />
+                GitHub ↗
               </a>
               <a
                 href="https://www.linkedin.com/in/ziad-elmezayen-7b371a249/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[var(--muted)] hover:text-[#C8FF00] transition-colors"
+                className="v3-link-underline text-[var(--v3-muted)] hover:text-[var(--v3-accent)] transition-colors duration-300"
               >
-                <span>LINKEDIN</span>
-                <ArrowUpRight size={13} className="text-[#C8FF00]" />
+                LinkedIn ↗
               </a>
             </div>
           </div>
 
-          {/* Minimalist 1px Underline Form */}
-          <form onSubmit={handleSubmit} noValidate className="space-y-6 font-mono-tech">
-            <div className="space-y-1">
-              <label className="text-[10px] text-[var(--muted)] tracking-widest block">
-                {language === 'ar' ? 'الاسم' : '01 // Name'}
+          {/* Underlined Form (FormSubmit retained) */}
+          <form onSubmit={handleSubmit} noValidate className="space-y-6">
+            <div className="space-y-1.5">
+              <label
+                htmlFor="contact-name"
+                className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--v3-muted)] block"
+              >
+                {isArabic ? '01 // الاسم' : '01 // Name'}
               </label>
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                disabled={status === 'submitting'}
-                placeholder={language === 'ar' ? 'اسمك الكريم' : 'Your name'}
-                className={`w-full bg-transparent border-b ${
-                  errors.name ? 'border-red-500' : 'border-[var(--border)] focus:border-[#C8FF00]'
-                } py-2 text-xs text-[var(--fg)] tracking-wider outline-none transition-colors placeholder:text-[var(--dim)]`}
-              />
+              <div className="v3-input-wrap relative">
+                <input
+                  id="contact-name"
+                  type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  disabled={status === 'submitting'}
+                  placeholder={isArabic ? 'اسمك الكريم' : 'Your name'}
+                  className={`w-full bg-transparent border-b ${
+                    errors.name ? 'border-red-500' : 'border-[var(--v3-line)]'
+                  } py-3 text-sm text-[var(--v3-text)] outline-none transition-colors placeholder:text-[var(--v3-muted)]/60`}
+                />
+                {!errors.name && <span aria-hidden="true" className="v3-input-focus-line" />}
+              </div>
               {errors.name && (
-                <span className="text-[10px] text-red-500 font-medium block pt-1 tracking-wider">
-                  {errors.name}
-                </span>
+                <span className="text-xs text-red-400 block pt-1">{errors.name}</span>
               )}
             </div>
 
-            <div className="space-y-1">
-              <label className="text-[10px] text-[var(--muted)] tracking-widest block">
-                {language === 'ar' ? 'البريد الإلكتروني' : '02 // Email'}
+            <div className="space-y-1.5">
+              <label
+                htmlFor="contact-email"
+                className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--v3-muted)] block"
+              >
+                {isArabic ? '02 // البريد الإلكتروني' : '02 // Email'}
               </label>
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                disabled={status === 'submitting'}
-                placeholder={language === 'ar' ? 'بريدك الإلكتروني' : 'name@example.com'}
-                className={`w-full bg-transparent border-b ${
-                  errors.email ? 'border-red-500' : 'border-[var(--border)] focus:border-[#C8FF00]'
-                } py-2 text-xs text-[var(--fg)] tracking-wider outline-none transition-colors placeholder:text-[var(--dim)]`}
-              />
+              <div className="v3-input-wrap relative">
+                <input
+                  id="contact-email"
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  disabled={status === 'submitting'}
+                  placeholder={isArabic ? 'بريدك الإلكتروني' : 'name@example.com'}
+                  className={`w-full bg-transparent border-b ${
+                    errors.email ? 'border-red-500' : 'border-[var(--v3-line)]'
+                  } py-3 text-sm text-[var(--v3-text)] outline-none transition-colors placeholder:text-[var(--v3-muted)]/60`}
+                />
+                {!errors.email && <span aria-hidden="true" className="v3-input-focus-line" />}
+              </div>
               {errors.email && (
-                <span className="text-[10px] text-red-500 font-medium block pt-1 tracking-wider">
-                  {errors.email}
-                </span>
+                <span className="text-xs text-red-400 block pt-1">{errors.email}</span>
               )}
             </div>
 
-            <div className="space-y-1">
-              <label className="text-[10px] text-[var(--muted)] tracking-widest block">
-                {language === 'ar' ? 'الرسالة' : '03 // Message'}
+            <div className="space-y-1.5">
+              <label
+                htmlFor="contact-message"
+                className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--v3-muted)] block"
+              >
+                {isArabic ? '03 // الرسالة' : '03 // Message'}
               </label>
-              <textarea
-                rows={3}
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                disabled={status === 'submitting'}
-                placeholder={language === 'ar' ? 'تفاصيل المشروع أو الاستفسار' : 'Project details or inquiry'}
-                className={`w-full bg-transparent border-b ${
-                  errors.message ? 'border-red-500' : 'border-[var(--border)] focus:border-[#C8FF00]'
-                } py-2 text-xs text-[var(--fg)] tracking-wider outline-none transition-colors resize-none placeholder:text-[var(--dim)]`}
-              />
+              <div className="v3-input-wrap relative">
+                <textarea
+                  id="contact-message"
+                  rows={3}
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  disabled={status === 'submitting'}
+                  placeholder={isArabic ? 'تفاصيل المشروع أو الاستفسار' : 'Project details or inquiry'}
+                  className={`w-full bg-transparent border-b ${
+                    errors.message ? 'border-red-500' : 'border-[var(--v3-line)]'
+                  } py-3 text-sm text-[var(--v3-text)] outline-none transition-colors resize-none placeholder:text-[var(--v3-muted)]/60`}
+                />
+                {!errors.message && <span aria-hidden="true" className="v3-input-focus-line" />}
+              </div>
               {errors.message && (
-                <span className="text-[10px] text-red-500 font-medium block pt-1 tracking-wider">
-                  {errors.message}
-                </span>
+                <span className="text-xs text-red-400 block pt-1">{errors.message}</span>
               )}
             </div>
 
-            {/* Success Feedback Banner */}
             {status === 'success' && (
-              <div className="p-3.5 border border-[#C8FF00]/40 bg-[#C8FF00]/10 text-xs text-[var(--fg)] flex items-start gap-2.5">
-                <CheckCircle2 size={16} className="text-[#C8FF00] shrink-0 mt-0.5" />
-                <span className="font-sans leading-relaxed">
-                  {language === 'ar'
+              <div className="p-4 border border-[var(--v3-accent)]/40 bg-[var(--v3-card)] v3-rounded-frame text-xs sm:text-sm text-[var(--v3-text)] flex items-start gap-2.5">
+                <AnimatedCheckmark className="text-[var(--v3-accent)] mt-0.5" />
+                <span>
+                  {isArabic
                     ? 'تم إرسال رسالتك بنجاح، شكرًا لتواصلك معي.'
                     : 'Your message has been sent successfully. Thank you for reaching out.'}
                 </span>
               </div>
             )}
 
-            {/* Error Feedback Banner */}
             {status === 'error' && (
-              <div className="p-3.5 border border-red-500/40 bg-red-500/10 text-xs text-red-400 flex items-start gap-2.5">
+              <div className="p-4 border border-red-500/40 bg-red-500/10 v3-rounded-frame text-xs sm:text-sm text-red-400 flex items-start gap-2.5">
                 <AlertCircle size={16} className="text-red-400 shrink-0 mt-0.5" />
-                <span className="font-sans leading-relaxed">{errorMessage}</span>
+                <span>{errorMessage}</span>
               </div>
             )}
 
-            <div className="pt-2 flex items-center justify-between">
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
               <button
+                ref={submitBtnRef}
                 type="submit"
                 disabled={status === 'submitting'}
-                className="group inline-flex items-center gap-3 px-7 py-3.5 bg-[#C8FF00] text-black font-mono-tech text-xs font-bold uppercase tracking-widest hover:bg-[var(--fg)] hover:text-[var(--bg)] disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer shadow-xs"
+                className="v3-pill-btn v3-pill-btn-primary disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {status === 'submitting' ? (
                   <>
-                    <span>{language === 'ar' ? 'جاري الإرسال...' : 'SENDING...'}</span>
-                    <Loader2 size={13} className="animate-spin" />
+                    <Loader2 size={15} className="animate-spin" />
+                    <span>{isArabic ? 'جاري الإرسال...' : 'Sending...'}</span>
                   </>
                 ) : status === 'success' ? (
                   <>
-                    <span>{language === 'ar' ? 'تم الإرسال ✓' : 'SENT ✓'}</span>
-                    <CheckCircle2 size={13} />
+                    <AnimatedCheckmark />
+                    <span>{isArabic ? 'تم الإرسال' : 'Message sent'}</span>
                   </>
                 ) : (
-                  <>
-                    <span>{t.contact.sendMessage}</span>
-                    <Send size={13} className="group-hover:translate-x-1 transition-transform rtl:group-hover:-translate-x-1" />
-                  </>
+                  <span>{t.contact.sendMessage}</span>
                 )}
               </button>
 
-              <span className="text-[10px] text-[var(--dim)] uppercase tracking-widest">
-                [ RESPONSE &lt; 24H ]
+              <span className="text-xs font-semibold text-[var(--v3-muted)]">
+                {isArabic ? 'الرد خلال أقل من 24 ساعة' : 'Response < 24h'}
               </span>
             </div>
           </form>
-        </motion.div>
+        </div>
       </div>
     </section>
   )
-}
+})
+
+export default Contact
