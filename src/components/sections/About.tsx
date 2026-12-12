@@ -19,6 +19,23 @@ function formatCairoTime(date: Date, locale: string): string {
   }
 }
 
+const CairoClock = React.memo(({ isArabic }: { isArabic: boolean }) => {
+  const [now, setNow] = useState<Date>(() => new Date())
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 1000)
+    return () => window.clearInterval(timer)
+  }, [])
+  return (
+    <div
+      dir="ltr"
+      className="font-display text-4xl sm:text-[2.65rem] leading-none text-[var(--v3-text)] tabular-nums tracking-tight"
+    >
+      {formatCairoTime(now, isArabic ? 'ar-EG' : 'en-GB')}
+    </div>
+  )
+})
+CairoClock.displayName = 'CairoClock'
+
 const AboutInner: React.FC = () => {
   const { t, language } = useLanguage()
   const isArabic = language === 'ar'
@@ -34,9 +51,6 @@ const AboutInner: React.FC = () => {
   const cardRectRef = useRef<{ target: HTMLDivElement; left: number; top: number } | null>(null)
 
   const targetCount = projects.length
-  const [now, setNow] = useState<Date>(() => new Date())
-
-  const cairoTime = formatCairoTime(now, isArabic ? 'ar-EG' : 'en-GB')
 
   useLineMaskReveal(headingRef, [language])
   useMagnetic(ctaRef)
@@ -65,13 +79,8 @@ const AboutInner: React.FC = () => {
     })
   }
 
-  // Live Cairo clock
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      setNow(new Date())
-    }, 1000)
     return () => {
-      window.clearInterval(timer)
       if (spotlightRafRef.current) cancelAnimationFrame(spotlightRafRef.current)
     }
   }, [])
@@ -286,12 +295,7 @@ const AboutInner: React.FC = () => {
                 EET
               </span>
             </div>
-            <div
-              dir="ltr"
-              className="font-display text-4xl sm:text-[2.65rem] leading-none text-[var(--v3-text)] tabular-nums tracking-tight"
-            >
-              {cairoTime}
-            </div>
+            <CairoClock isArabic={isArabic} />
           </div>
 
           {/* Card 4: Currently learning (2x1) */}

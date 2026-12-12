@@ -158,23 +158,6 @@ html.v3-intro-active header a[aria-label="Ziad Elmezayen"] {
   contain: layout paint;
 }
 
-.v3-marquee-edge-mask {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 8%,
-    #000 92%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 8%,
-    #000 92%,
-    transparent 100%
-  );
-}
-
 /* Solid alternating contrast avoids expensive text-stroke repaints every frame */
 .v3-outlined-word {
   color: var(--v3-text) !important;

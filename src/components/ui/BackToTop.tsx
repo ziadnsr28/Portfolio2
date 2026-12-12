@@ -1,17 +1,22 @@
-import React, { useState } from 'react'
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion'
+import React, { useEffect, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useLanguage } from '../../hooks/useLanguage'
-import { easeDecel } from '../../lib/motion'
+import { easeDecel, ScrollTrigger } from '../../lib/motion'
 
 export const BackToTop: React.FC = () => {
   const { t } = useLanguage()
   const reduce = useReducedMotion() ?? false
-  const { scrollYProgress } = useScroll()
   const [visible, setVisible] = useState(false)
 
-  useMotionValueEvent(scrollYProgress, 'change', (value) => {
-    setVisible(value > 0.5)
-  })
+  useEffect(() => {
+    const st = ScrollTrigger.create({
+      start: () => Math.max(400, window.innerHeight * 1.4),
+      end: 'max',
+      onEnter: () => setVisible(true),
+      onLeaveBack: () => setVisible(false),
+    })
+    return () => st.kill()
+  }, [])
 
   const label = t.ui.backToTop
 

@@ -203,8 +203,18 @@ const SkillsMarqueeInner: React.FC = () => {
         dir="ltr"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        className="v3-marquee-wrap v3-marquee-edge-mask space-y-6 sm:space-y-8"
+        className="v3-marquee-wrap relative space-y-6 sm:space-y-8"
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-[8%] z-10"
+          style={{ background: 'linear-gradient(to right, var(--v3-bg), transparent)' }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-[8%] z-10"
+          style={{ background: 'linear-gradient(to left, var(--v3-bg), transparent)' }}
+        />
         <div className="overflow-hidden py-1">
           <div ref={row1Ref} className="v3-marquee-track items-center">
             {REPEATED_ROW_1.map((item, idx) => (

@@ -1,23 +1,50 @@
-import React from 'react'
-import { motion, useReducedMotion, useScroll } from 'framer-motion'
+import React, { useEffect, useRef } from 'react'
 import { useLanguage } from '../../hooks/useLanguage'
+import { gsap, prefersReducedMotion } from '../../lib/motion'
 
 export const ScrollProgress: React.FC = () => {
-  const { scrollYProgress } = useScroll()
-  const reduce = useReducedMotion() ?? false
+  const barRef = useRef<HTMLDivElement>(null)
   const { isRTL } = useLanguage()
+
+  useEffect(() => {
+    const bar = barRef.current
+    if (!bar) return
+    if (prefersReducedMotion()) {
+      gsap.set(bar, { scaleX: 1 })
+      return
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        bar,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: document.documentElement,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: true,
+          },
+        }
+      )
+    })
+
+    return () => ctx.revert()
+  }, [])
 
   return (
     <div
       aria-hidden="true"
       className="fixed top-0 inset-x-0 h-[3px] z-[160] pointer-events-none bg-transparent"
     >
-      <motion.div
+      <div
+        ref={barRef}
         className="h-full w-full bg-[var(--v3-accent,var(--accent))]"
         style={{
-          scaleX: scrollYProgress,
+          transform: 'scaleX(0)',
           transformOrigin: isRTL ? 'right' : 'left',
-          willChange: reduce ? 'auto' : 'transform',
         }}
       />
     </div>
