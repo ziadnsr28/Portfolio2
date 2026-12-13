@@ -99,7 +99,7 @@ function toneClass(tone: Tone): string {
   return 'text-[var(--v3-text)]'
 }
 
-const REPEATED_ROW_1 = [...ROW_1, ...ROW_1, ...ROW_1, ...ROW_1]
+const REPEATED_ROW_1 = [...ROW_1, ...ROW_1]
 const REPEATED_ROW_2 = [...ROW_2_CHIPS, ...ROW_2_CHIPS, ...ROW_2_CHIPS, ...ROW_2_CHIPS]
 
 const SkillsMarqueeInner: React.FC = () => {
